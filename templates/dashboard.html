@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎬 Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animations">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <h1>🎬 CineLab Dashboard</h1>
+
+    <div class="selection-container">
+      <label class="select-label"><i class="fas fa-smile sparkle-icon"></i> Choose your mood:</label>
+      <select id="mood-select">
+        <option value="">-- Select Mood --</option>
+        {% for mood in moods %}
+          <option value="{{ mood }}">{{ mood.capitalize() }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="buttons">
+      <button onclick="window.location.href='/movies'"><i class="fas fa-film"></i> Movies</button>
+      <button onclick="window.location.href='/webseries'"><i class="fas fa-tv"></i> Web Series</button>
+    </div>
+  </div>
+</body>
+</html>

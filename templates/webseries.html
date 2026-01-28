@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📺 Web Series Recommendation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/webseries.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="bg-animations">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1 class="main-header">📺 Web Series Recommendation</h1>
+      <p class="subtitle">Pick a web series you love and get personalized recommendations!</p>
+    </div>
+
+    <div class="selection-container selection-card">
+      <label class="select-label"><i class="fas fa-tv sparkle-icon"></i> Select a series:</label>
+      <select class="movie-select" id="series-select">
+        <option value="">-- Select Series --</option>
+        {% for s in series_list %}
+          <option value="{{ s }}">{{ s }}</option>
+        {% endfor %}
+      </select>
+
+      <button class="recommend-btn" id="recommend-btn"><i class="fas fa-magic"></i> Get Recommendations</button>
+    </div>
+
+    <div class="recommendations-section">
+      <div class="recommendations-header">
+        <h2>Recommended Series</h2>
+        <p id="selected-series"></p>
+      </div>
+      <div class="movie-grid" id="results"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/webseries.js') }}"></script>
+</body>
+</html>

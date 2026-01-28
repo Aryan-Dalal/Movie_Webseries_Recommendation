@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍿 Movies Recommendation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/movies.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="bg-animations">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1 class="main-header">🍿 Movies Recommendation</h1>
+      <p class="subtitle">Select a movie you like and get personalized recommendations instantly!</p>
+    </div>
+
+    <div class="selection-container selection-card">
+      <label class="select-label"><i class="fas fa-film sparkle-icon"></i> Select a movie:</label>
+      <select class="movie-select" id="movie-select">
+        <option value="">-- Select Movie --</option>
+        {% for m in movie_list %}
+          <option value="{{ m }}">{{ m }}</option>
+        {% endfor %}
+      </select>
+
+      <button class="recommend-btn" id="recommend-btn"><i class="fas fa-magic"></i> Get Recommendations</button>
+    </div>
+
+    <div class="recommendations-section">
+      <div class="recommendations-header">
+        <h2>Recommended Movies</h2>
+        <p id="selected-movie"></p>
+      </div>
+      <div class="movie-grid" id="results"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/movies.js') }}"></script>
+</body>
+</html>
